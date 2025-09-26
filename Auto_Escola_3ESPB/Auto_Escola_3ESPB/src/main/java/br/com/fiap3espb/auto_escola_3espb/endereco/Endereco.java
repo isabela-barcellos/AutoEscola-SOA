@@ -1,0 +1,31 @@
+package br.com.fiap3espb.auto_escola_3espb.endereco;
+
+import jakarta.persistence.Embeddable;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Embeddable //Anotação da JPA que marca uma classe como incorporável em uma entidade. Seus atributos serão mapeados como parte da tabela da entidade que a utiliza.
+@Getter
+@NoArgsConstructor // Gera automaticamente um construtor sem parâmetros (padrão) para a classe.
+@AllArgsConstructor //Gera automaticamente um construtor com todos os atributos da classe como parâmetros.
+public class Endereco {
+
+    private String logradouro;
+    private String numero;
+    private String complemento;
+    private String bairro;
+    private String cidade;
+    private String uf;
+    private String cep;
+
+    public Endereco(DadosEndereco dados) {
+        this.logradouro = dados.logradouro();
+        this.numero = dados.numero();
+        this.complemento = dados.complemento();
+        this.bairro = dados.bairro();
+        this.cidade = dados.cidade();
+        this.uf = dados.uf();
+        this.cep = dados.cep();
+    }
+}

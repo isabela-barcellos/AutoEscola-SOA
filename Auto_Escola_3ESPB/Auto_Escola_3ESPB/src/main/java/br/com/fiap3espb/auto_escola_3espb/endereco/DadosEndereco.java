@@ -1,4 +1,4 @@
-package br.com.fiap3espb.auto_escola_3espb.DadosEndereco;
+package br.com.fiap3espb.auto_escola_3espb.endereco;
 
 public record DadosEndereco(
         String logradouro,
