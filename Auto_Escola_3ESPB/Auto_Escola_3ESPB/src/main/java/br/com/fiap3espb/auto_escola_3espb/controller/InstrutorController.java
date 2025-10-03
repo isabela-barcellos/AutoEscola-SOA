@@ -4,6 +4,7 @@ import br.com.fiap3espb.auto_escola_3espb.instrutor.DadosCadastroInstrutor;
 import br.com.fiap3espb.auto_escola_3espb.instrutor.Instrutor;
 import br.com.fiap3espb.auto_escola_3espb.instrutor.InstrutorRepository;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +17,8 @@ public class InstrutorController {
 
     @PostMapping
     @Transactional
-    public void cdastrarInstrutor(@RequestBody DadosCadastroInstrutor dados){
+    //@valid- vai validar os campos que colocamos as validações
+    public void cdastrarInstrutor(@RequestBody @Valid DadosCadastroInstrutor dados){
         //System.out.println(dados);
         repository.save(new Instrutor(dados));
     }
