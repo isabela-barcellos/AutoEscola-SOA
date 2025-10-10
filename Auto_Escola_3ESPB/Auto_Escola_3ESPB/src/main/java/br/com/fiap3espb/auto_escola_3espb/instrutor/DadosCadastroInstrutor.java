@@ -15,6 +15,9 @@ public record DadosCadastroInstrutor(
         @Email//validando o email
         String email,
 
+        @NotBlank
+        String telefone,
+
         @NotBlank//não pode ser nulo e nem vazio
         @Pattern(regexp = "\\d{9,11}") //validando a número
         String cnh,
