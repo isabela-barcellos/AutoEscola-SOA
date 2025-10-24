@@ -1,9 +1,6 @@
 package br.com.fiap3espb.auto_escola_3espb.controller;
 
-import br.com.fiap3espb.auto_escola_3espb.instrutor.DadosCadastroInstrutor;
-import br.com.fiap3espb.auto_escola_3espb.instrutor.DadosListagemInstrutor;
-import br.com.fiap3espb.auto_escola_3espb.instrutor.Instrutor;
-import br.com.fiap3espb.auto_escola_3espb.instrutor.InstrutorRepository;
+import br.com.fiap3espb.auto_escola_3espb.instrutor.*;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,16 +35,24 @@ public class InstrutorController {
     //page - > uma paginação na pagina
     @GetMapping
         public Page<DadosListagemInstrutor> listarInstrutores(@PageableDefault(size = 10,sort = {"nome"}) Pageable paginacao){
-        return repository.findAll(paginacao).map(DadosListagemInstrutor::new); //metodo que vem de JPArepository
-
+        return repository.findAllByAtivoTrue(paginacao).map(DadosListagemInstrutor::new); //metodo que vem de JPArepository
+        //buscar somente os ativos
     }
+
     @PutMapping //ou patch
+    @Transactional
     //put - permite atualizar vários dados ao meso tempo o patch é um po vez
-    public void atualizarInstrutor(){
+    public void atualizarInstrutor(@RequestBody @Valid DadosAtualizacaoInstrutor dados){
+        Instrutor instrutor = repository.getReferenceById(dados.id());
+        instrutor.atualizarInformacoes(dados);
+
 
     }
-    @DeleteMapping
-    public void excluirInstrutor(){
+    @DeleteMapping("/{id}")
+    @Transactional
+    public void excluirInstrutor(@PathVariable Long id){
+        Instrutor instrutor = repository.getReferenceById(id);
+        instrutor.excluir();
 
     }
 }
